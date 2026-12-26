@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Портфолио</title>
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="#top"></a><nav><a href="#work">Работы</a><a href="#more">Ещё</a><a class="gh" target="_blank" rel="noopener">GitHub</a></nav></header>
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="pin">
+      <h1 class="head"></h1>
+      <p class="sub"></p>
+      <div class="wall" id="wall" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="about" id="about"><p class="lead" id="lead"></p><dl class="facts" id="facts"></dl></section>
+  <section class="soon" id="soon" hidden><p class="soon-tag"></p><h2></h2><p class="soon-text"></p></section>
+  <div id="work"></div>
+  <section class="more" id="more"><div class="pin"><h2>Ещё работы</h2><div class="rail" id="rail"></div></div></section>
+  <section class="end"><h2>Весь код на GitHub</h2><a class="pill gh" target="_blank" rel="noopener">Открыть профиль</a><p class="foot"></p></section>
+</main>
+<dialog id="box"><button type="button" class="x" aria-label="Закрыть">Закрыть</button><img alt=""><p></p><div class="nav"><button type="button" class="prev">Назад</button><button type="button" class="next">Дальше</button></div></dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
