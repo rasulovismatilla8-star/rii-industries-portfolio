@@ -6,7 +6,9 @@
   const add = (parent, ...kids) => { parent.append(...kids.filter(Boolean)); return parent; };
   const btn = (cls, text, fn, label) => { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; if (label) b.setAttribute("aria-label", label); return b; };
   const link = (href, text, cls) => { const a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
-  const image = (src, alt) => { const i = el("img"); i.src = src; i.alt = alt; i.draggable = false; return i; };
+  const blur = {};                                                       // размытые заготовки: видны, пока грузится картинка
+  [S.hero, (S.story || {}).shots, ...(S.projects || []).map((p) => p.shots)].forEach((l) => (l || []).forEach((s) => { if (s.blur) blur[s.src] = blur[s.thumb] = s.blur; }));
+  const image = (src, alt) => { const i = el("img"); if (blur[src]) { i.style.background = `url("${blur[src]}") center/cover`; i.onload = () => { i.style.background = ""; }; } i.src = src; i.alt = alt; i.draggable = false; return i; };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const phone = () => innerWidth < 760;
   const projects = S.projects || [], story = S.story, goals = S.goals || [];
@@ -18,7 +20,7 @@
   const wall = $("#wall"), sky = $(".sky"), range = $(".sky input"), clock = $(".clock"), layers = [];
   const W = S.wall || [], small = innerWidth < 900 || (navigator.connection || {}).saveData;
   function layer(w, i) {
-    const box = el("div", "layer"); box.style.backgroundImage = `url("${w.poster}")`;
+    const box = el("div", "layer"); box.style.backgroundImage = `url("${w.poster}")` + (w.blur ? `,url("${w.blur}")` : "");
     let v = null;
     if (w.video && !still && !(navigator.connection || {}).saveData) {
       v = el("video"); v.muted = v.loop = v.playsInline = true; v.preload = "none"; v.src = small && w.small ? w.small : w.video;
@@ -197,7 +199,7 @@
       add(body, view, side); body.classList.add("split"); return p.title;
     },
     game(body, slot, _, win) {
-      const film = () => { const v = el("video", "film"); v.controls = true; v.playsInline = true; v.preload = "metadata"; v.src = story.video; if (story.poster) v.poster = story.poster; return v; };
+      const film = () => { const v = el("video", "film"); v.controls = true; v.playsInline = true; v.preload = "metadata"; v.src = story.video; if (story.poster) v.poster = story.poster; if (story.blur) v.style.background = `#000 url("${story.blur}") center/contain no-repeat`; return v; };
       const made = () => {
         const w = el("div", "made"), left = el("div", "lead"), facts = el("dl", "facts");
         (story.facts || []).forEach(([a, b]) => add(facts, add(el("div"), el("dt", "", a), el("dd", "", b)))); add(left, el("p", "", story.intro), facts);
