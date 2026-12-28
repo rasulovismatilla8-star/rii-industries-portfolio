@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Портфолио</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#120826">
 <link rel="preload" href="fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="bg" aria-hidden="true"><i></i><i></i></div>
-<header class="bar">
-  <a class="brand" href="#/"></a>
-  <nav id="nav" aria-label="Разделы"><span class="ind" aria-hidden="true"></span></nav>
-  <a class="gh" target="_blank" rel="noopener">GitHub</a>
+<div id="wall" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
+<header id="top">
+  <button type="button" class="brand"></button>
+  <label class="sky" hidden><span class="clock">21:00</span><input type="range" min="0" max="100" value="100" aria-label="Время суток в городе"><span class="hint">Подвигай время</span></label>
 </header>
-<main id="view" tabindex="-1"></main>
-<dialog id="box"><button type="button" class="x">Закрыть</button><img alt=""><p></p><div class="nav"><button type="button" class="prev">Назад</button><button type="button" class="next">Дальше</button></div></dialog>
+<main id="hero"></main>
+<section id="stage" aria-label="Окна"></section>
+<nav id="dock" aria-label="Разделы"></nav>
+<dialog id="box"><img alt=""><p></p><button type="button" class="x" aria-label="Закрыть"></button><button type="button" class="prev" aria-label="Предыдущий кадр"></button><button type="button" class="next" aria-label="Следующий кадр"></button></dialog>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
